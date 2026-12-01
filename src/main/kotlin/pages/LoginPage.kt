@@ -23,7 +23,7 @@ class LoginPage(page: Page) : BasePage(page){
     }
 
     @Step("Verify page content")
-    fun assertLoginUIElements(): LoginPage {
+    fun assertLoginUIElements() {
         assertThat(usernameInput).hasAttribute("placeholder", "Username")
         assertThat(passwordInput).hasAttribute("placeholder", "Password")
 
@@ -31,8 +31,6 @@ class LoginPage(page: Page) : BasePage(page){
         assertThat(loginUsernameInf).containsText(TestData.Users.STANDARD_USER)
         assertThat(loginPassInf).containsText("Password for all users:")
         assertThat(loginPassInf).containsText(TestData.Passwords.PASSWORD)
-
-        return this
     }
 
     @Step("Successfully logged in")
@@ -49,13 +47,12 @@ class LoginPage(page: Page) : BasePage(page){
 
 
     @Step("Assert login error message")
-    fun assertLoginErrorMessage(username: String, password: String, error: String): LoginPage {
+    fun assertLoginErrorMessage(username: String, password: String, error: String) {
         usernameInput.fill(username)
         passwordInput.fill(password)
 
         loginButton.click()
 
         assertThat(errorContainer).containsText(error)
-        return this
     }
 }

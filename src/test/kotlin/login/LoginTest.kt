@@ -44,5 +44,4 @@ class LoginTest: BaseUiTest() {
         loginSteps.assertLoginErrorMessage(scenario.username, scenario.password, scenario.error!!)
     }
 
-
 }

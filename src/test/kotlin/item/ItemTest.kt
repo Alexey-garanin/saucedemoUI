@@ -49,7 +49,7 @@ class ItemTest: BaseUiTest() {
         val productFromCard = itemPage.getProductDetails()
 
         itemPage.addToCart(productFromCard)
-        itemPage.removeItemFromCart(productFromCard)
+        itemPage.removeItem(productFromCard)
 
         itemPage.openCart()
             .assertThatCartIsEmpty()

@@ -19,7 +19,7 @@ class ItemPage(page: Page) : BasePage(page){
     fun backToProducts(): ProductsPage {
         backToProducts.click()
 
-        return ProductsPage(page)
+        return ProductsPage(page).assertProductsPageIsLoaded()
     }
 
 }
