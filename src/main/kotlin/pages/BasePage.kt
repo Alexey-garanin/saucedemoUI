@@ -11,7 +11,6 @@ open class BasePage(protected  val page: Page) {
 
     val titlePage = page.locator("[data-test='title']")
 
-    //item
     val itemContainer = page.locator("[data-test='inventory-item']")
     val itemTitle = page.locator("[data-test='inventory-item-name']")
     val itemDesc = page.locator("[data-test='inventory-item-desc']")
@@ -50,8 +49,8 @@ open class BasePage(protected  val page: Page) {
     }
 
     @Step("Remove item from cart")
-    fun removeItemFromCart(product: ProductContext) {
-        itemRemoveBtn.click()
+    fun removeItem(product: ProductContext) {
+        product.itemLocator.locator(itemRemoveBtn).click()
         assertThat(product.itemLocator.locator(itemAddBtn)).isVisible()
         assertThat(cartIconCounter).isHidden()
     }

@@ -14,8 +14,6 @@ import kotlin.test.Test
 @Epic("Products page")
 class ProductsTest: BaseUiTest(){
 
-    //[tbu] 1.remove test 2.add several products to card 3.burger-menu tests
-
     @Test
     @Story("Data Consistency")
     @DisplayName("Product details should match between list and card")
@@ -65,7 +63,6 @@ class ProductsTest: BaseUiTest(){
        val productFromCart = productsPage.openCart().getProductDetails()
 
         Assertions.assertMatch(productFromList.dto, productFromCart.dto)
-
     }
 
 }

@@ -38,9 +38,8 @@ class ProductsPage(page: Page) : BasePage(page) {
     }
 
     @Step("Apply sorting: {sortName}")
-    fun selectSort(sortName: String): ProductsPage {
+    fun selectSort(sortName: String)  {
         sortContainer.selectOption(sortName)
-        return this
     }
 
     @Step("Assert product items order")
